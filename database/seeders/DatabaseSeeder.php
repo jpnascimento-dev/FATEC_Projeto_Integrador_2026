@@ -15,11 +15,27 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Administradora (use para acessar /admin/produtos/create)
+        User::firstOrNew(['email' => 'admin@fairyteacher.test'])
+            ->forceFill([
+                'name' => 'Valdnea (Admin)',
+                'password' => 'password',
+                'role' => 'admin',
+                'email_verified_at' => now(),
+            ])->save();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Cliente de teste
+        User::firstOrNew(['email' => 'cliente@fairyteacher.test'])
+            ->forceFill([
+                'name' => 'Cliente Teste',
+                'password' => 'password',
+                'role' => 'cliente',
+                'email_verified_at' => now(),
+            ])->save();
+
+        $this->call([
+            CategoriaSeeder::class,
+            ProdutoSeeder::class,
         ]);
     }
 }

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -17,6 +16,7 @@
             justify-content: center;
             background: #f4effb;
             font-family: Arial, sans-serif;
+            padding: 20px;
         }
 
         .login-card {
@@ -48,6 +48,14 @@
         .form-control {
             border-radius: 10px;
             padding: 11px;
+        }
+
+        .link-fairy {
+            color: #8264ad;
+        }
+
+        .link-fairy:hover {
+            color: #896bac;
         }
     </style>
 </head>
@@ -115,10 +123,20 @@
 
         <div class="text-center mt-3">
             <a href="{{ route('password.request') }}"
-               class="text-decoration-none">
+               class="text-decoration-none link-fairy">
                 Esqueci minha senha
             </a>
         </div>
+
+        <div class="text-center mt-4">
+            <p class="mb-1 text-muted">Ainda não possui uma conta?</p>
+
+            <a href="{{ route('register') }}"
+               class="text-decoration-none link-fairy fw-bold">
+                Cadastre-se
+            </a>
+        </div>
+
     </form>
 
 </div>
